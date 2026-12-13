@@ -1298,62 +1298,63 @@ export default function ModulePage() {
       <TopNavbar focus title={module?.title || "Modul"} />
 
       {active && active.type !== "quiz_setup" && (
-        <PageBanner
-          className="sticky top-16 z-20 mx-4 mt-4 max-w-7xl sm:mx-6 xl:mx-auto"
-          eyebrow={module?.title || "ALINT"}
-          title={bannerTitle}
-          description={active.type === "chapter_reading"
-            ? "Pelajari materi dan contoh untuk memahami setiap konsep."
-            : undefined}
-          artwork={
-            <MascotAvatar
-              src="/assets/cheer.png"
-              alt="Maskot ALINT"
-              variant="banner-artwork"
-            />
-          }
-        >
-          {hasBannerActions && (
-            <>
-              {active.type === "quiz" && active.item.type === "mini_quiz" && (
-                <>
+        <div className="sticky top-16 z-20 mx-4 max-w-7xl bg-white pb-3 pt-3 dark:bg-slate-950 sm:mx-6 xl:mx-auto">
+          <PageBanner
+            eyebrow={module?.title || "ALINT"}
+            title={bannerTitle}
+            description={active.type === "chapter_reading"
+              ? "Pelajari materi dan contoh untuk memahami setiap konsep."
+              : undefined}
+            artwork={
+              <MascotAvatar
+                src="/assets/cheer.png"
+                alt="Maskot ALINT"
+                variant="banner-artwork"
+              />
+            }
+          >
+            {hasBannerActions && (
+              <>
+                {active.type === "quiz" && active.item.type === "mini_quiz" && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={openLearnByExample}
+                      className="inline-flex h-9 items-center gap-2 rounded-full bg-white px-4 text-xs font-bold text-[#0A2472] transition hover:bg-blue-50"
+                    >
+                      <Lightbulb size={15} /> Learn by Example
+                    </button>
+                    <button
+                      type="button"
+                      onClick={returnToMaterial}
+                      className="inline-flex h-9 items-center gap-2 rounded-full bg-[#FACC15] px-4 text-xs font-bold text-[#0A2472] transition hover:brightness-95"
+                    >
+                      <ArrowLeft size={15} /> Kembali ke Materi
+                    </button>
+                  </>
+                )}
+                {canResumeMiniQuiz && (
                   <button
                     type="button"
-                    onClick={openLearnByExample}
-                    className="inline-flex h-9 items-center gap-2 rounded-full bg-white px-4 text-xs font-bold text-[#0A2472] transition hover:bg-blue-50"
-                  >
-                    <Lightbulb size={15} /> Learn by Example
-                  </button>
-                  <button
-                    type="button"
-                    onClick={returnToMaterial}
+                    onClick={resumeMiniQuiz}
                     className="inline-flex h-9 items-center gap-2 rounded-full bg-[#FACC15] px-4 text-xs font-bold text-[#0A2472] transition hover:brightness-95"
                   >
-                    <ArrowLeft size={15} /> Kembali ke Materi
+                    Lanjutkan Mini Quiz <ChevronRight size={15} />
                   </button>
-                </>
-              )}
-              {canResumeMiniQuiz && (
-                <button
-                  type="button"
-                  onClick={resumeMiniQuiz}
-                  className="inline-flex h-9 items-center gap-2 rounded-full bg-[#FACC15] px-4 text-xs font-bold text-[#0A2472] transition hover:brightness-95"
-                >
-                  Lanjutkan Mini Quiz <ChevronRight size={15} />
-                </button>
-              )}
-              {active.type === "result" && active.item.type === "mini_quiz" && (
-                <button
-                  type="button"
-                  onClick={repeatMiniQuiz}
-                  className="inline-flex h-9 items-center gap-2 rounded-full bg-[#FACC15] px-4 text-xs font-bold text-[#0A2472] transition hover:brightness-95"
-                >
-                  Ulangi Mini Quiz <RotateCcw size={15} />
-                </button>
-              )}
-            </>
-          )}
-        </PageBanner>
+                )}
+                {active.type === "result" && active.item.type === "mini_quiz" && (
+                  <button
+                    type="button"
+                    onClick={repeatMiniQuiz}
+                    className="inline-flex h-9 items-center gap-2 rounded-full bg-[#FACC15] px-4 text-xs font-bold text-[#0A2472] transition hover:brightness-95"
+                  >
+                    Ulangi Mini Quiz <RotateCcw size={15} />
+                  </button>
+                )}
+              </>
+            )}
+          </PageBanner>
+        </div>
       )}
 
       <main className={`mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-4 sm:px-6 ${
