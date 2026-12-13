@@ -7,6 +7,7 @@ const variantClasses = {
   "banner-hero": "h-24 sm:h-28 w-auto object-contain shrink-0 -my-3 sm:-my-4",
   "banner-feedback": "h-24 sm:h-28 w-auto object-contain shrink-0 -my-3 sm:-my-4",
   "banner-compact": "h-16 sm:h-20 w-auto object-contain shrink-0 -my-2.5 sm:-my-3",
+  "banner-artwork": "h-full w-full object-contain shrink-0",
   result: "w-44 sm:w-52 h-auto mx-auto object-contain",
 };
 

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, CheckCircle2, LockKeyhole, Mail, UserRound } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import PageBanner from "../components/PageBanner.jsx";
 import TopNavbar from "../components/TopNavbar.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 
@@ -65,18 +66,20 @@ export default function ProfilePage() {
         >
           <ArrowLeft size={18} /> Kembali
         </button>
-        <section className="rounded-2xl border border-blue-200 bg-white p-5 shadow-card dark:border-slate-700 dark:bg-slate-900">
-          <h1 className="border-b border-blue-100 pb-4 text-lg font-bold text-royal dark:border-slate-700 dark:text-blue-400">
-            Ubah Biodata Diri
-          </h1>
-          <div className="mt-5 flex items-center gap-4">
-            <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[#0A2472] to-[#1D4ED8] text-xl font-bold text-white">
+        <PageBanner
+          className="mb-5"
+          eyebrow="Profil"
+          title="Ubah Biodata Diri"
+          artwork={
+            <div className="grid h-full w-full place-items-center rounded-2xl bg-white/15 text-3xl font-bold text-white">
               {initial}
             </div>
-            <div className="min-w-0">
-              <p className="truncate font-bold text-slate-800 dark:text-slate-100">{user?.name || "Nama User"}</p>
-              <p className="truncate text-sm text-slate-500 dark:text-slate-400">{user?.email || ""}</p>
-            </div>
+          }
+        />
+        <section className="rounded-2xl border border-blue-200 bg-white p-5 shadow-card dark:border-slate-700 dark:bg-slate-900">
+          <div className="mt-1 border-b border-blue-100 pb-4 dark:border-slate-700">
+            <p className="truncate font-bold text-slate-800 dark:text-slate-100">{user?.name || "Nama User"}</p>
+            <p className="truncate text-sm text-slate-500 dark:text-slate-400">{user?.email || ""}</p>
           </div>
           <form onSubmit={submit} className="mt-5 space-y-4">
             <div className="grid gap-4 md:grid-cols-2">

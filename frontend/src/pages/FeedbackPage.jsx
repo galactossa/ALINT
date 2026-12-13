@@ -3,6 +3,7 @@ import { ArrowLeft, CheckCircle2, Star } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import TopNavbar from "../components/TopNavbar.jsx";
 import MascotAvatar from "../components/MascotAvatar.jsx";
+import PageBanner from "../components/PageBanner.jsx";
 import { api } from "../lib/api.js";
 
 export default function FeedbackPage() {
@@ -55,22 +56,18 @@ export default function FeedbackPage() {
         >
           <ArrowLeft size={18} /> Kembali
         </button>
-        <section className="flex items-center justify-between gap-4 overflow-hidden rounded-2xl bg-gradient-to-r from-[#0A2472] to-[#1D4ED8] px-6 py-4 text-white shadow-card sm:px-8 sm:py-5">
-          <div className="max-w-3xl">
-            <h1 className="text-xl font-bold tracking-tight sm:text-2xl">
-              Feedback &amp; Masukan Pembelajaran
-            </h1>
-            <p className="mt-2 max-w-2xl text-sm leading-5 text-blue-100">
-              Bantu kami menjadikan dunia belajar Aljabar Linier semakin seru,
-              jelas, dan nyaman digunakan mahasiswa
-            </p>
-          </div>
-          <MascotAvatar
-            src="/assets/wink.png"
-            alt="Maskot ALINT untuk masukan pembelajaran"
-            variant="banner-feedback"
-          />
-        </section>
+        <PageBanner
+          eyebrow="Masukanmu"
+          title="Feedback & Masukan Pembelajaran"
+          description="Bantu kami menjadikan dunia belajar Aljabar Linier semakin seru, jelas, dan nyaman digunakan mahasiswa"
+          artwork={
+            <MascotAvatar
+              src="/assets/wink.png"
+              alt="Maskot ALINT untuk masukan pembelajaran"
+              variant="banner-artwork"
+            />
+          }
+        />
 
         <section className="w-full rounded-2xl border border-blue-200 bg-white p-5 shadow-card dark:border-slate-700 dark:bg-slate-900">
           <h2 className="border-b border-blue-100 pb-3 text-base font-bold text-royal dark:border-slate-700 dark:text-blue-400">

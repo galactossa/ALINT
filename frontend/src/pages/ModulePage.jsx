@@ -21,6 +21,7 @@ import {
   useSearchParams,
 } from "react-router-dom";
 import MascotAvatar from "../components/MascotAvatar.jsx";
+import PageBanner from "../components/PageBanner.jsx";
 import { BrainMascotPlaceholder } from "../components/Placeholders.jsx";
 import TopNavbar from "../components/TopNavbar.jsx";
 import RichContent from "../components/RichContent.jsx";
@@ -1247,6 +1248,10 @@ export default function ModulePage() {
       || active?.type === "chapter_reading"
     ),
   );
+  const hasBannerActions =
+    (active?.type === "quiz" && active.item.type === "mini_quiz")
+    || canResumeMiniQuiz
+    || (active?.type === "result" && active.item.type === "mini_quiz");
 
   const returnToModuleMaterial = () => {
     if (!module) return;
@@ -1293,64 +1298,62 @@ export default function ModulePage() {
       <TopNavbar focus title={module?.title || "Modul"} />
 
       {active && active.type !== "quiz_setup" && (
-        <section className="sticky top-16 z-20 mx-4 mt-4 flex max-w-7xl items-center justify-between gap-4 overflow-hidden rounded-2xl bg-gradient-to-r from-[#0A2472] to-[#1D4ED8] px-6 py-3 text-white shadow-card sm:mx-6 sm:px-8 sm:py-3.5 xl:mx-auto">
-          <div className="min-w-0 flex-1">
-            <p className="text-xs font-semibold uppercase tracking-wide text-blue-100">
-              {module?.title || "ALINT"}
-            </p>
-            <h1 className="mt-1 text-xl font-bold leading-tight sm:text-2xl">
-              {bannerTitle}
-            </h1>
-            {active.type === "chapter_reading" && (
-              <p className="mt-1 text-sm text-blue-100">
-                Pelajari materi dan contoh untuk memahami setiap konsep.
-              </p>
-            )}
-          </div>
-          <div className="flex w-full shrink-0 flex-wrap items-center justify-end gap-2 sm:w-auto sm:flex-nowrap">
-            {active.type === "quiz" && active.item.type === "mini_quiz" && (
-              <>
-                <button
-                  type="button"
-                  onClick={openLearnByExample}
-                  className="inline-flex h-9 items-center gap-2 rounded-full bg-white px-4 text-xs font-bold text-[#0A2472] transition hover:bg-blue-50"
-                >
-                  <Lightbulb size={15} /> Learn by Example
-                </button>
-                <button
-                  type="button"
-                  onClick={returnToMaterial}
-                  className="inline-flex h-9 items-center gap-2 rounded-full bg-[#FACC15] px-4 text-xs font-bold text-[#0A2472] transition hover:brightness-95"
-                >
-                  <ArrowLeft size={15} /> Kembali ke Materi
-                </button>
-              </>
-            )}
-            {canResumeMiniQuiz && (
-              <button
-                type="button"
-                onClick={resumeMiniQuiz}
-                className="inline-flex h-9 items-center gap-2 rounded-full bg-[#FACC15] px-4 text-xs font-bold text-[#0A2472] transition hover:brightness-95"
-              >
-                Lanjutkan Mini Quiz <ChevronRight size={15} />
-              </button>
-            )}
-            {active.type === "result" && active.item.type === "mini_quiz" && (
-              <button
-                type="button"
-                onClick={repeatMiniQuiz}
-                className="inline-flex h-9 items-center gap-2 rounded-full bg-[#FACC15] px-4 text-xs font-bold text-[#0A2472] transition hover:brightness-95"
-              >
-                Ulangi Mini Quiz <RotateCcw size={15} />
-              </button>
-            )}
+        <PageBanner
+          className="sticky top-16 z-20 mx-4 mt-4 max-w-7xl sm:mx-6 xl:mx-auto"
+          eyebrow={module?.title || "ALINT"}
+          title={bannerTitle}
+          description={active.type === "chapter_reading"
+            ? "Pelajari materi dan contoh untuk memahami setiap konsep."
+            : undefined}
+          artwork={
             <MascotAvatar
               src="/assets/cheer.png"
               alt="Maskot ALINT"
-              variant="banner-compact"
+              variant="banner-artwork"
             />
-          </div>
-        </section>
+          }
+        >
+          {hasBannerActions && (
+            <>
+              {active.type === "quiz" && active.item.type === "mini_quiz" && (
+                <>
+                  <button
+                    type="button"
+                    onClick={openLearnByExample}
+                    className="inline-flex h-9 items-center gap-2 rounded-full bg-white px-4 text-xs font-bold text-[#0A2472] transition hover:bg-blue-50"
+                  >
+                    <Lightbulb size={15} /> Learn by Example
+                  </button>
+                  <button
+                    type="button"
+                    onClick={returnToMaterial}
+                    className="inline-flex h-9 items-center gap-2 rounded-full bg-[#FACC15] px-4 text-xs font-bold text-[#0A2472] transition hover:brightness-95"
+                  >
+                    <ArrowLeft size={15} /> Kembali ke Materi
+                  </button>
+                </>
+              )}
+              {canResumeMiniQuiz && (
+                <button
+                  type="button"
+                  onClick={resumeMiniQuiz}
+                  className="inline-flex h-9 items-center gap-2 rounded-full bg-[#FACC15] px-4 text-xs font-bold text-[#0A2472] transition hover:brightness-95"
+                >
+                  Lanjutkan Mini Quiz <ChevronRight size={15} />
+                </button>
+              )}
+              {active.type === "result" && active.item.type === "mini_quiz" && (
+                <button
+                  type="button"
+                  onClick={repeatMiniQuiz}
+                  className="inline-flex h-9 items-center gap-2 rounded-full bg-[#FACC15] px-4 text-xs font-bold text-[#0A2472] transition hover:brightness-95"
+                >
+                  Ulangi Mini Quiz <RotateCcw size={15} />
+                </button>
+              )}
+            </>
+          )}
+        </PageBanner>
       )}
 
       <main className={`mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-4 sm:px-6 ${

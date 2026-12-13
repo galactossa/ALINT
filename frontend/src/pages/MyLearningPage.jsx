@@ -9,6 +9,7 @@ import {
 import { useNavigate } from "react-router-dom";
 import TopNavbar from "../components/TopNavbar.jsx";
 import MascotAvatar from "../components/MascotAvatar.jsx";
+import PageBanner from "../components/PageBanner.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { api } from "../lib/api.js";
 
@@ -395,24 +396,19 @@ export default function MyLearningPage() {
     <div className="min-h-screen bg-white dark:bg-slate-950">
       <TopNavbar focus title="Dashboard My Learning" />
       <main className="mx-auto max-w-7xl px-4 py-5 sm:px-6">
-        <section className="mb-5 flex items-center justify-between gap-4 overflow-hidden rounded-2xl bg-gradient-to-r from-[#0A2472] to-[#1D4ED8] px-6 py-3 text-white shadow-card sm:px-8 sm:py-3.5">
-          <div className="relative z-10 max-w-2xl">
-            <p className="text-sm font-semibold text-blue-100">
-              {user?.name ? `Hai, ${user.name}` : "Perjalanan belajarmu"}
-            </p>
-            <h1 className="mt-1 text-xl font-bold tracking-tight sm:text-2xl">
-              Papan Hasil Belajar ALINT
-            </h1>
-            <p className="mt-2 text-sm text-blue-100">
-              Pantau nilai ujian, progres bab, dan aktivitas belajarmu.
-            </p>
-          </div>
-          <MascotAvatar
-            src="/assets/cheer.png"
-            alt="Maskot ALINT"
-            variant="banner-compact"
-          />
-        </section>
+        <PageBanner
+          className="mb-5"
+          eyebrow={user?.name ? `Hai, ${user.name}` : "Perjalanan belajarmu"}
+          title="Papan Hasil Belajar ALINT"
+          description="Pantau nilai ujian, progres bab, dan aktivitas belajarmu."
+          artwork={
+            <MascotAvatar
+              src="/assets/cheer.png"
+              alt="Maskot ALINT"
+              variant="banner-artwork"
+            />
+          }
+        />
 
         {error && (
           <div

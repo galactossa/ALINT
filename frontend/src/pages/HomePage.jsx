@@ -3,6 +3,7 @@ import { BookOpen, ChevronRight, CircleHelp, Search } from "lucide-react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import TopNavbar from "../components/TopNavbar.jsx";
 import MascotAvatar from "../components/MascotAvatar.jsx";
+import PageBanner from "../components/PageBanner.jsx";
 import { ModuleIllustrationPlaceholder } from "../components/Placeholders.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { API_BASE_URL, api } from "../lib/api.js";
@@ -194,21 +195,18 @@ export default function HomePage() {
     <div className="min-h-screen bg-white dark:bg-slate-950">
       <TopNavbar />
       <main className="mx-auto max-w-6xl px-4 py-5 sm:px-6">
-        <section className="mb-5 flex items-center justify-between gap-4 overflow-hidden rounded-2xl bg-gradient-to-r from-[#0A2472] to-[#1D4ED8] px-6 py-4 text-white shadow-card sm:px-8 sm:py-5">
-          <div className="relative z-10 max-w-2xl">
-            <h1 className="text-xl font-bold tracking-tight sm:text-2xl">
-              Selamat Datang, {user?.name || "Mahasiswa"}!
-            </h1>
-            <p className="mt-2 text-sm leading-5 text-blue-100">
-              Ayo lanjutkan progres belajarmu hari ini. Kamu sudah hebat!
-            </p>
-          </div>
-          <MascotAvatar
-            src="/assets/hello.png"
-            alt="Maskot ALINT menyambutmu"
-            variant="banner-hero"
-          />
-        </section>
+        <PageBanner
+          className="mb-5"
+          title={`Selamat Datang, ${user?.name || "Mahasiswa"}!`}
+          description="Ayo lanjutkan progres belajarmu hari ini. Kamu sudah hebat!"
+          artwork={
+            <MascotAvatar
+              src="/assets/hello.png"
+              alt="Maskot ALINT menyambutmu"
+              variant="banner-artwork"
+            />
+          }
+        />
 
         <div
           role="tablist"

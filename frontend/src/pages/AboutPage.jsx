@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import TopNavbar from "../components/TopNavbar.jsx";
 import MascotAvatar from "../components/MascotAvatar.jsx";
+import PageBanner from "../components/PageBanner.jsx";
 import GuidebookModal from "../components/GuidebookModal.jsx";
 
 const objectives = [
@@ -43,32 +44,36 @@ const learningSteps = [
 
 const developers = [
   {
-    name: "LINTANG KUNCORORINI",
-    nim: "1152700002",
-    role: "Desainer",
-    initials: "LK",
-    photo: "/assets/team/lintang.jpg",
-  },
-  {
+    shortName: "Meyrica",
     name: "MEYRICA DIANIKEN CINTAMI",
     nim: "1152700026",
-    role: "Project Leader",
+    role: "Project Manager",
     initials: "MD",
-    photo: "/assets/team/meyrica.jpg",
+    photo: "/team/niken.jpg",
   },
   {
+    shortName: "Lintang",
+    name: "LINTANG KUNCORORINI",
+    nim: "1152700002",
+    role: "Analis dan Desainer",
+    initials: "LK",
+    photo: "/team/lintang.jpg",
+  },
+  {
+    shortName: "Azdriel",
     name: "MUHAMMAD AZDRIEL HUSAIN",
     nim: "1152700032",
-    role: "Analis",
+    role: "Dokumenter",
     initials: "MA",
-    photo: "/assets/team/azriel.jpg",
+    photo: "/team/Azril.jpg",
   },
   {
+    shortName: "Tora",
     name: "TORA ELDOARDO EKO PUTRA",
     nim: "1152700028",
     role: "Programmer",
     initials: "TE",
-    photo: "/assets/team/tora.jpg",
+    photo: "/team/toraa.jpeg",
   },
 ];
 
@@ -80,21 +85,18 @@ export default function AboutPage() {
     <div className="min-h-screen bg-white dark:bg-slate-950">
       <TopNavbar />
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-5 sm:px-6">
-        <section className="relative flex items-center justify-between gap-4 overflow-hidden rounded-2xl bg-gradient-to-r from-[#0A2472] to-[#1D4ED8] px-6 py-4 text-white shadow-card sm:px-8 sm:py-5">
-          <div className="relative z-10 max-w-2xl">
-            <h1 className="text-xl font-bold tracking-tight sm:text-2xl">
-              Kenali <span className="text-[#FACC15]">ALINT!</span>
-            </h1>
-            <p className="mt-2 max-w-xl text-sm leading-5 text-blue-100">
-              Belajar Aljabar Linier dengan cara yang lebih interaktif
-            </p>
-          </div>
-          <MascotAvatar
-            src="/assets/hello.png"
-            alt="Maskot ALINT menyambut pengguna"
-            variant="banner-hero"
-          />
-        </section>
+        <PageBanner
+          eyebrow="Tentang ALINT"
+          title={<>Kenali <span className="text-[#FACC15]">ALINT!</span></>}
+          description="Belajar Aljabar Linier dengan cara yang lebih interaktif"
+          artwork={
+            <MascotAvatar
+              src="/assets/hello.png"
+              alt="Maskot ALINT menyambut pengguna"
+              variant="banner-artwork"
+            />
+          }
+        />
 
         <section className="grid grid-cols-1 gap-5 md:grid-cols-3">
           <article className="rounded-2xl border border-blue-100 bg-[#EEF4FF] p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900">
@@ -178,24 +180,26 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="relative flex min-h-32 flex-wrap items-center justify-between gap-4 overflow-hidden rounded-2xl bg-gradient-to-r from-[#0A2472] via-[#355EB6] to-[#F29A79] px-6 py-6 text-white shadow-card">
+        <section className="relative flex min-h-32 flex-row items-center justify-between gap-3 overflow-hidden rounded-2xl bg-gradient-to-r from-[#0A2472] via-[#355EB6] to-[#F29A79] p-5 text-white shadow-card sm:gap-6 sm:p-6 md:p-8">
           <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
             <div className="absolute -left-8 -top-10 h-40 w-40 rounded-full border-[18px] border-white/10" />
             <div className="absolute bottom-[-4rem] left-1/3 h-40 w-40 rounded-full bg-white/10" />
-            <BookOpen className="absolute right-8 top-1/2 h-28 w-28 -translate-y-1/2 rotate-12 text-white/15" />
           </div>
-          <div className="relative z-10 flex items-center gap-4">
-            <h2 className="max-w-sm text-lg font-extrabold leading-6 sm:text-xl">
+          <div className="relative z-10 min-w-0 max-w-[72%] flex-1 sm:max-w-[75%]">
+            <h2 className="text-lg font-extrabold leading-snug sm:text-2xl md:text-3xl">
               Temukan Cara Menggunakannya di Sini!
             </h2>
+            <button
+              type="button"
+              onClick={() => setIsGuidebookOpen(true)}
+              className="relative z-10 mt-3 inline-flex h-9 items-center justify-center gap-1 whitespace-nowrap rounded-full bg-white px-2 text-[10px] font-bold text-[#0A2472] transition hover:bg-blue-50 sm:px-4 sm:text-xs"
+            >
+              Baca Buku Panduan <ArrowRight size={14} />
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={() => setIsGuidebookOpen(true)}
-            className="relative z-10 inline-flex h-9 items-center justify-center gap-1 rounded-full bg-white px-4 text-xs font-bold text-[#0A2472] transition hover:bg-blue-50"
-          >
-            Baca Buku Panduan <ArrowRight size={14} />
-          </button>
+          <div className="relative z-10 flex aspect-square w-[25%] max-w-[76px] shrink-0 items-center justify-center sm:max-w-[96px] md:max-w-[112px]">
+            <BookOpen className="h-full w-full rotate-12 text-white/25" />
+          </div>
         </section>
 
         <section className="rounded-3xl bg-[#DCE8FC] p-6 dark:bg-slate-900 sm:p-8">
@@ -209,21 +213,22 @@ export default function AboutPage() {
                 className="flex h-full min-h-64 flex-col items-center justify-between gap-5 rounded-xl bg-white p-6 text-center shadow-sm dark:bg-slate-950"
               >
                 <div
-                  role="img"
-                  aria-label={`Foto ${developer.name}`}
-                  className="grid h-24 w-24 shrink-0 place-items-center overflow-hidden rounded-full bg-blue-900 text-xl font-bold text-white shadow-md"
+                  className="grid aspect-square h-24 w-24 shrink-0 place-items-center overflow-hidden rounded-full bg-blue-900 text-xl font-bold text-white shadow-md"
                 >
                   {developer.photo && !photoErrors.has(developer.name) ? (
                     <img
                       src={developer.photo}
-                      alt=""
+                      alt={developer.shortName}
+                      loading="lazy"
                       onError={() => {
                         setPhotoErrors((current) => new Set(current).add(developer.name));
                       }}
                       className="h-full w-full object-cover object-top"
                     />
                   ) : (
-                    <span aria-hidden="true">{developer.initials}</span>
+                    <span aria-label={`Foto ${developer.shortName} tidak tersedia`}>
+                      {developer.initials}
+                    </span>
                   )}
                 </div>
                 <div className="flex flex-1 flex-col items-center justify-center">
