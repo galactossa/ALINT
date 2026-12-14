@@ -43,7 +43,11 @@ export default function RegisterPage() {
       await loginWithGoogle(credentialResponse.credential);
       navigate("/", { replace: true });
     } catch (err) {
-      setError(err.message || "Login Google gagal diverifikasi. Silakan coba lagi.");
+      setError(
+        err.response?.data?.message
+          || err.message
+          || "Login Google gagal diverifikasi. Silakan coba lagi.",
+      );
     } finally {
       setGoogleSubmitting(false);
     }

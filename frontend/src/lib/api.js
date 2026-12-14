@@ -114,7 +114,11 @@ export async function api(path, config = {}) {
 
   const payload = await response.json().catch(() => ({}));
   if (!response.ok || payload.success === false) {
-    throw new Error(payload.message || "Permintaan gagal. Silakan coba lagi.");
+    const requestError = new Error(
+      payload.message || "Permintaan gagal. Silakan coba lagi.",
+    );
+    requestError.response = { status: response.status, data: payload };
+    throw requestError;
   }
   return payload.data;
 }

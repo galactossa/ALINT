@@ -125,7 +125,8 @@ export const loginWithGoogle = async ({ name, email }) => {
     for (let attempt = 0; attempt < 3 && !user; attempt += 1) {
       try {
         user = await User.create({
-          name: name.trim() || usernameBase,
+          name: (typeof name === "string" ? name.trim() : "").slice(0, 120)
+            || usernameBase,
           username: `${usernameBase}-${randomBytes(6).toString("hex")}`,
           email: normalizedEmail,
           password: await bcrypt.hash(randomBytes(32).toString("hex"), 12),

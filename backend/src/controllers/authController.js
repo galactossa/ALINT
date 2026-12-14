@@ -59,8 +59,8 @@ export const login = async (req, res) => {
 };
 
 export const googleLogin = async (req, res) => {
-  const { credential } = req.body || {};
-  const clientId = process.env.GOOGLE_CLIENT_ID;
+  const credential = req.body?.credential || req.body?.token;
+  const clientId = process.env.GOOGLE_CLIENT_ID?.trim();
   if (!clientId) {
     logger.error("Google login error: GOOGLE_CLIENT_ID belum dikonfigurasi.");
     return error(res, "Login Google belum dikonfigurasi.", 500);
@@ -69,16 +69,24 @@ export const googleLogin = async (req, res) => {
     return error(res, "Kredensial Google wajib diisi.", 401);
   }
 
-  let payload;
+  const client = new OAuth2Client(clientId);
+  let ticket;
   try {
-    const ticket = await new OAuth2Client(clientId).verifyIdToken({
+    ticket = await client.verifyIdToken({
       idToken: credential,
       audience: clientId,
     });
-    payload = ticket.getPayload();
   } catch (err) {
     logger.warn("Google token tidak valid:", err.message);
-    return error(res, "Token Google tidak valid atau sudah kedaluwarsa.", 401);
+    return error(res, err.message, 401);
+  }
+
+  let payload;
+  try {
+    payload = ticket.getPayload();
+  } catch (err) {
+    logger.error("Google token payload error:", err);
+    return error(res, "Gagal memproses data akun Google.", 500);
   }
 
   if (
@@ -97,7 +105,7 @@ export const googleLogin = async (req, res) => {
     logger.success(`User login Google: ${result.user.email} (${result.user.role})`);
     return success(res, result, "Login berhasil.");
   } catch (err) {
-    logger.error("Google login error:", err.message);
+    logger.error("Google login database/server error:", err);
     return error(res, "Login Google gagal. Silakan coba lagi.", 500);
   }
 };

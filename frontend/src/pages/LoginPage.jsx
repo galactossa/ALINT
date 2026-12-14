@@ -49,7 +49,11 @@ export default function LoginPage() {
       const user = await loginWithGoogle(credentialResponse.credential);
       navigate(user.role === "admin" ? "/admin" : "/", { replace: true });
     } catch (err) {
-      setError(err.message || "Login Google gagal diverifikasi. Silakan coba lagi.");
+      setError(
+        err.response?.data?.message
+          || err.message
+          || "Login Google gagal diverifikasi. Silakan coba lagi.",
+      );
     } finally {
       setGoogleSubmitting(false);
     }
