@@ -73,6 +73,16 @@ export function AuthProvider({ children }) {
     return result.user;
   }, [saveSession]);
 
+  const loginWithGoogle = useCallback(async (credential) => {
+    const result = await api("/auth/google", {
+      method: "POST",
+      body: { credential },
+      token: null,
+    });
+    saveSession(result.session, result.user);
+    return result.user;
+  }, [saveSession]);
+
   const register = useCallback(async ({ name, email, password }) => {
     const result = await api("/auth/register", {
       method: "POST",
@@ -106,8 +116,8 @@ export function AuthProvider({ children }) {
   }, []);
 
   const value = useMemo(
-    () => ({ user, loading, login, register, logout, updateProfile }),
-    [user, loading, login, register, logout, updateProfile],
+    () => ({ user, loading, login, loginWithGoogle, register, logout, updateProfile }),
+    [user, loading, login, loginWithGoogle, register, logout, updateProfile],
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

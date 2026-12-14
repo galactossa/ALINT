@@ -6,6 +6,7 @@ let refreshRequest;
 const authExpiredMessage = "Sesi Anda berakhir. Silakan login kembali.";
 const authEndpoints = new Set([
   "/auth/login",
+  "/auth/google",
   "/auth/register",
   "/auth/refresh",
   "/auth/logout",

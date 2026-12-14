@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@react-oauth/google": "^0.13.5",
     "dompurify": "^3.2.6",
     "katex": "^0.16.22",
     "lucide-react": "^0.468.0",

@@ -1,5 +1,5 @@
 import bcrypt from "bcryptjs";
-import { createHash, randomUUID, timingSafeEqual } from "node:crypto";
+import { createHash, randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
 import jwt from "jsonwebtoken";
 import { sequelize } from "../config/database.js";
 import { AuthSession, User } from "../models/index.js";
@@ -108,6 +108,41 @@ export const loginUser = async ({ email, username, identifier, password }) => {
 
   if (!user || !(await bcrypt.compare(password, user.password))) {
     throw new Error("Email/username atau password salah.");
+  }
+
+  return { user: publicUser(user), session: await createSession(user) };
+};
+
+export const loginWithGoogle = async ({ name, email }) => {
+  const normalizedEmail = email.trim().toLowerCase();
+  let user = await User.findOne({ where: { email: normalizedEmail } });
+
+  if (!user) {
+    const usernameBase = normalizedEmail.split("@")[0]
+      .replace(/[^a-z0-9._-]/g, "")
+      .slice(0, 36) || "google-user";
+
+    for (let attempt = 0; attempt < 3 && !user; attempt += 1) {
+      try {
+        user = await User.create({
+          name: name.trim() || usernameBase,
+          username: `${usernameBase}-${randomBytes(6).toString("hex")}`,
+          email: normalizedEmail,
+          password: await bcrypt.hash(randomBytes(32).toString("hex"), 12),
+          role: "mahasiswa",
+        });
+      } catch (err) {
+        if (
+          err.name !== "SequelizeUniqueConstraintError"
+          && err.parent?.code !== "ER_DUP_ENTRY"
+        ) {
+          throw err;
+        }
+        user = await User.findOne({ where: { email: normalizedEmail } });
+        if (user) break;
+        if (attempt === 2) throw err;
+      }
+    }
   }
 
   return { user: publicUser(user), session: await createSession(user) };

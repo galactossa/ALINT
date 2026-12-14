@@ -22,6 +22,12 @@ router.post("/register", authController.register);
 router.post("/login", authController.login);
 
 /**
+ * POST /api/auth/google
+ * Login dengan Google Identity Services ID token
+ */
+router.post("/google", authController.googleLogin);
+
+/**
  * POST /api/auth/refresh
  * Refresh access token
  */

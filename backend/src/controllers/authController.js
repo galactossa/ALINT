@@ -1,3 +1,4 @@
+import { OAuth2Client } from "google-auth-library";
 import * as authService from "../services/authService.js";
 import { success, error } from "../utils/response.js";
 import logger from "../utils/logger.js";
@@ -54,6 +55,50 @@ export const login = async (req, res) => {
   } catch (err) {
     logger.error("Login error:", err.message);
     return error(res, "Email/username atau password salah.", 401);
+  }
+};
+
+export const googleLogin = async (req, res) => {
+  const { credential } = req.body || {};
+  const clientId = process.env.GOOGLE_CLIENT_ID;
+  if (!clientId) {
+    logger.error("Google login error: GOOGLE_CLIENT_ID belum dikonfigurasi.");
+    return error(res, "Login Google belum dikonfigurasi.", 500);
+  }
+  if (typeof credential !== "string" || !credential) {
+    return error(res, "Kredensial Google wajib diisi.", 401);
+  }
+
+  let payload;
+  try {
+    const ticket = await new OAuth2Client(clientId).verifyIdToken({
+      idToken: credential,
+      audience: clientId,
+    });
+    payload = ticket.getPayload();
+  } catch (err) {
+    logger.warn("Google token tidak valid:", err.message);
+    return error(res, "Token Google tidak valid atau sudah kedaluwarsa.", 401);
+  }
+
+  if (
+    !payload?.email
+    || payload.email_verified !== true
+    || typeof payload.email !== "string"
+  ) {
+    return error(res, "Email Google belum terverifikasi.", 401);
+  }
+
+  try {
+    const result = await authService.loginWithGoogle({
+      name: payload.name || payload.email.split("@")[0],
+      email: payload.email,
+    });
+    logger.success(`User login Google: ${result.user.email} (${result.user.role})`);
+    return success(res, result, "Login berhasil.");
+  } catch (err) {
+    logger.error("Google login error:", err.message);
+    return error(res, "Login Google gagal. Silakan coba lagi.", 500);
   }
 };
 

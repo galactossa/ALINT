@@ -6,11 +6,12 @@ import {
   useNavigate,
   useSearchParams,
 } from "react-router-dom";
+import { GoogleLogin } from "@react-oauth/google";
 import { useAuth } from "../context/AuthContext.jsx";
 import { AlintAuthBrand } from "../components/Placeholders.jsx";
 
 export default function LoginPage() {
-  const { login } = useAuth();
+  const { login, loginWithGoogle } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -20,6 +21,7 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState(location.state?.notice || "");
   const [submitting, setSubmitting] = useState(false);
+  const [googleSubmitting, setGoogleSubmitting] = useState(false);
 
   const submit = async (event) => {
     event.preventDefault();
@@ -33,6 +35,28 @@ export default function LoginPage() {
     } finally {
       setSubmitting(false);
     }
+  };
+
+  const handleGoogleSuccess = async (credentialResponse) => {
+    setError("");
+    if (!credentialResponse.credential) {
+      setError("Google tidak mengirim kredensial. Silakan coba lagi.");
+      return;
+    }
+
+    setGoogleSubmitting(true);
+    try {
+      const user = await loginWithGoogle(credentialResponse.credential);
+      navigate(user.role === "admin" ? "/admin" : "/", { replace: true });
+    } catch (err) {
+      setError(err.message || "Login Google gagal diverifikasi. Silakan coba lagi.");
+    } finally {
+      setGoogleSubmitting(false);
+    }
+  };
+
+  const handleGoogleError = () => {
+    setError("Login Google dibatalkan atau gagal. Silakan coba lagi.");
   };
 
   return (
@@ -110,6 +134,27 @@ export default function LoginPage() {
               {submitting ? "Memproses..." : "Log In To ALINT"}
             </button>
           </form>
+          <div className="my-4 flex items-center gap-3 text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <span className="h-px flex-1 bg-blue-200 dark:bg-slate-700" />
+            atau
+            <span className="h-px flex-1 bg-blue-200 dark:bg-slate-700" />
+          </div>
+          <div className="flex min-h-10 justify-center">
+            <GoogleLogin
+              onSuccess={handleGoogleSuccess}
+              onError={handleGoogleError}
+              onNonOAuthError={handleGoogleError}
+              text="continue_with"
+              shape="pill"
+              theme="outline"
+              width="240"
+            />
+          </div>
+          {googleSubmitting && (
+            <p role="status" className="mt-2 text-center text-sm text-slate-600 dark:text-slate-400">
+              Menghubungkan akun Google...
+            </p>
+          )}
           <p className="mt-4 text-center text-sm text-slate-600 dark:text-slate-400">
             Don't have account?{" "}
             <Link to="/register" className="font-semibold text-royal hover:underline dark:text-blue-400">
