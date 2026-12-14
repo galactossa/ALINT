@@ -62,8 +62,12 @@ export async function api(path, config = {}) {
     _retry = false,
     ...options
   } = config;
-  const accessToken =
-    token === undefined ? localStorage.getItem("alint.access_token") : token;
+  const isAuthEndpoint = authEndpoints.has(path);
+  const accessToken = isAuthEndpoint
+    ? null
+    : token === undefined
+      ? localStorage.getItem("alint.access_token")
+      : token;
   const isFormData = typeof FormData !== "undefined" && body instanceof FormData;
   const headers = {
     ...(body !== undefined && !isFormData
@@ -84,7 +88,6 @@ export async function api(path, config = {}) {
       : {}),
   });
 
-  const isAuthEndpoint = authEndpoints.has(path);
   if (response.status === 401 && accessToken && !isAuthEndpoint) {
     if (_retry) {
       expireSession();

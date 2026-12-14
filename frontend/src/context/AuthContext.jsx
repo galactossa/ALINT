@@ -58,6 +58,13 @@ export function AuthProvider({ children }) {
   }, []);
 
   const saveSession = useCallback((session, profile) => {
+    if (!session?.access_token || !session?.refresh_token) {
+      throw new Error("Server tidak mengirim token sesi yang valid. Silakan coba lagi.");
+    }
+    if (!profile?.id) {
+      throw new Error("Server tidak mengirim data user yang valid. Silakan coba lagi.");
+    }
+
     localStorage.setItem("alint.access_token", session.access_token);
     localStorage.setItem("alint.refresh_token", session.refresh_token);
     setUser(profile);
